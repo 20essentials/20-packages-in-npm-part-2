@@ -1,0 +1,42 @@
+<section class='am-background'></section>
+
+<style>
+  .am-background {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      width: 25vmax;
+      height: 25vmax;
+      background-color: #e82c90;
+      border-radius: 50%;
+      filter: blur(10vmax);
+    }
+
+    &::before {
+      top: -20%;
+      left: 0;
+      animation: move 4s linear alternate both infinite;
+    }
+    &::after {
+      bottom: -20%;
+      right: 0;
+      animation: move 4s linear alternate-reverse both infinite;
+    }
+  }
+
+  @keyframes move {
+    0% {
+      left: 0;
+    }
+    100% {
+      left: calc(100% - 20vmax);
+    }
+  }
+</style>

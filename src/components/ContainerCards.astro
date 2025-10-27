@@ -1,0 +1,176 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'gallery-3d',
+    repo: 'https://www.npmjs.com/package/gallery-3d',
+    localImage: '/assets/gallery-3d.avif',
+    id: '01'
+  },
+  {
+    title: 'mousemove-follow-letters',
+    repo: 'https://www.npmjs.com/package/mousemove-follow-letters',
+    localImage: '/assets/mousemove-follow-letters.avif',
+    id: '02'
+  },
+  {
+    title: 'flex-card-hover-effect',
+    repo: 'https://www.npmjs.com/package/flex-card-hover-effect',
+    localImage: '/assets/flex-card-hover-effect.avif',
+    id: '03'
+  },
+  {
+    title: 'globul-cards',
+    repo: 'https://www.npmjs.com/package/globul-cards',
+    localImage: '/assets/globul-cards.avif',
+    id: '04'
+  },
+  {
+    title: 'slice-image-onclick-effect',
+    repo: 'https://www.npmjs.com/package/slice-image-onclick-effect',
+    localImage: '/assets/slice-image-onclick-effect.avif',
+    id: '05'
+  },
+  {
+    title: 'slider-clip-path',
+    repo: 'https://www.npmjs.com/package/slider-clip-path',
+    localImage: '/assets/slider-clip-path.avif',
+    id: '06'
+  },
+  {
+    title: 'spin-setting-element',
+    repo: 'https://www.npmjs.com/package/spin-setting-element',
+    localImage: '/assets/spin-setting-element.avif',
+    id: '07'
+  },
+  {
+    title: 'flip-expanding-grid-template-start',
+    repo: 'https://www.npmjs.com/package/flip-expanding-grid-template-start',
+    localImage: '/assets/flip-expanding-grid-template-start.avif',
+    id: '08'
+  },
+  {
+    title: 'simple-cube-chess-movement',
+    repo: 'https://www.npmjs.com/package/simple-cube-chess-movement',
+    localImage: '/assets/simple-cube-chess-movement.avif',
+    id: '09'
+  },
+  {
+    title: 'background-cyclic-square-orange',
+    repo: 'https://www.npmjs.com/package/background-cyclic-square-orange',
+    localImage: '/assets/background-cyclic-square-orange.avif',
+    id: '10'
+  },
+  {
+    title: 'background-pentagon-blue',
+    repo: 'https://www.npmjs.com/package/background-pentagon-blue',
+    localImage: '/assets/background-pentagon-blue.avif',
+    id: '11'
+  },
+  {
+    title: 'background-hexagon-fuchsia',
+    repo: 'https://www.npmjs.com/package/background-hexagon-fuchsia',
+    localImage: '/assets/background-hexagon-fuchsia.avif',
+    id: '12'
+  },
+  {
+    title: 'background-octagono-yellow',
+    repo: 'https://www.npmjs.com/package/background-octagono-yellow',
+    localImage: '/assets/background-octagono-yellow.avif',
+    id: '13'
+  },
+  {
+    title: 'background-star-cyan-5',
+    repo: 'https://www.npmjs.com/package/background-star-cyan-5',
+    localImage: '/assets/background-star-cyan-5.avif',
+    id: '14'
+  },
+  {
+    title: 'background-invert-triangle-chartreuse',
+    repo: 'https://www.npmjs.com/package/background-invert-triangle-chartreuse',
+    localImage: '/assets/background-invert-triangle-chartreuse.avif',
+    id: '15'
+  },
+  {
+    title: 'background-trapecio-deeppink',
+    repo: 'https://www.npmjs.com/package/background-trapecio-deeppink',
+    localImage: '/assets/background-trapecio-deeppink.avif',
+    id: '16'
+  },
+  {
+    title: 'background-rombo-deepskyblue',
+    repo: 'https://www.npmjs.com/package/background-rombo-deepskyblue',
+    localImage: '/assets/background-rombo-deepskyblue.avif',
+    id: '17'
+  },
+  {
+    title: 'background-arrow-lightgreen',
+    repo: 'https://www.npmjs.com/package/background-arrow-lightgreen',
+    localImage: '/assets/background-arrow-lightgreen.avif',
+    id: '18'
+  },
+  {
+    title: 'background-cruz-lightyellow',
+    repo: 'https://www.npmjs.com/package/background-cruz-lightyellow',
+    localImage: '/assets/background-cruz-lightyellow.avif',
+    id: '19'
+  },
+  {
+    title: 'background-heart',
+    repo: 'https://www.npmjs.com/package/background-heart',
+    localImage: '/assets/background-heart.avif',
+    id: '20'
+  }
+];
+---
+
+<div class='image-gallery'>
+  {
+    arrayCards.map(({ id, localImage, repo, title }) => (
+      <a class='item' href={repo} target='_blank'>
+        <img draggable='false' src={baseUrl(localImage)} alt={title} />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .image-gallery {
+    padding-top: 10vmax;
+  }
+
+  .item {
+    display: grid;
+    place-items: center;
+    margin-bottom: 8vmax;
+    --filter: drop-shadow(0 0 1vmax #000);
+    view-timeline-name: --img-timeline;
+    animation: move-and-fade both;
+    animation-timeline: view(y);
+    animation-range: cover 0% cover 120%;
+  }
+
+  .item > img {
+    width: 70vmin;
+    height: 70vmin;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    view-timeline-name: --img-timeline;
+    animation-timeline: view(y);
+    animation-range: cover 0% cover 120%;
+  }
+
+  @keyframes move-and-fade {
+    from,
+    to {
+      filter: var(--filter) blur(20vmax) saturate(20);
+    }
+
+    45%,
+    65% {
+      filter: var(--filter) blur(0) saturate(1);
+      transform: rotateY(0deg);
+    }
+  }
+</style>
